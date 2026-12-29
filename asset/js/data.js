@@ -148,7 +148,7 @@ export const projects = [
 
 export const apps = [
     {
-        icon: '🌍',
+        icon: 'MV',
         title: 'Microverse',
         description: 'An offline-first Android app for growing miniature ecosystems. Shape terrain, plant vegetation, add animals, and watch a deterministic simulation respond to weather, seasons and your edits. Worlds live in a local SQLite database — no account, no backend.',
         status: 'Live',
@@ -161,7 +161,7 @@ export const apps = [
         download: 'https://github.com/JhiroTool/microverse/releases/download/v1.1.0/microverse-v1.1.0.apk'
     },
     {
-        icon: '🔔',
+        icon: 'NV',
         title: 'NotifVault',
         description: 'A private notification vault for Android. NotifVault keeps a local copy of every notification — app, icon, title, text and time — so clearing the shade does not lose it. Search, star and filter by app. Everything stays on the phone.',
         status: 'Live',
@@ -174,7 +174,7 @@ export const apps = [
         download: 'https://github.com/JhiroTool/NotifVault/releases/download/v1.1.0/NotifVault-v1.1.0.apk'
     },
     {
-        icon: '🌐',
+        icon: 'PF',
         title: 'Portfolio 2.0',
         description: 'This portfolio — rebuilt from scratch with a studio-dark design system, smooth interactions, and better performance. You\'re looking at it.',
         status: 'Live',

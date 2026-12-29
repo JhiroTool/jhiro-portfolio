@@ -45,44 +45,8 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
 
     <link rel="stylesheet" href="./asset/css/styles.css">
-    <style>
-        /* ── Studio dark intro: typewriter JRT. with box tracing around it ── */
-        .preloader { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #050506; }
-        .preloader-stage { position: relative; padding: 26px 42px; }
-        .preloader-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-        .preloader-stage svg rect { fill: none; stroke: #8b5cf6; stroke-width: 1.5; stroke-dasharray: 100; stroke-dashoffset: 100; animation: box-draw 780ms cubic-bezier(0.65, 0, 0.35, 1) 620ms forwards; }
-        .preloader-mark { display: flex; align-items: baseline; font-family: "Archivo", sans-serif; font-size: clamp(56px, 11vw, 110px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; color: #e8e6e0; }
-        .preloader-mark .char, .preloader-mark .dot { opacity: 0; }
-        .preloader-mark .char { animation: type-on 1ms steps(1) forwards; }
-        .preloader-mark .char:nth-child(1) { animation-delay: 120ms; }
-        .preloader-mark .char:nth-child(2) { animation-delay: 260ms; }
-        .preloader-mark .char:nth-child(3) { animation-delay: 400ms; }
-        .preloader-mark .dot { display: inline-block; color: #8b5cf6; animation: type-on 1ms steps(1) 540ms forwards; }
-        .preloader-cursor { display: inline-block; width: 0.14em; height: 0.82em; margin-left: 0.06em; align-self: center; background: #8b5cf6; opacity: 0; animation: type-on 1ms steps(1) 640ms forwards, cursor-blink 640ms steps(1) 900ms infinite; }
-        .preloader-tag { margin-top: 26px; color: #9ca3af; font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; }
-        .preloader-tag strong { color: #e8e6e0; }
-        .preloader-tag .tw { visibility: hidden; }
-        .preloader-tag .tw.on { visibility: visible; }
-        .preloader-tag-caret { display: inline-block; width: 0.55em; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: #8b5cf6; opacity: 0; animation: type-on 1ms steps(1) 1450ms forwards, cursor-blink 700ms steps(1) 1500ms infinite; }
-        .preloader-line { width: 0; height: 2px; margin-top: 20px; background: linear-gradient(90deg, #8b5cf6, #e8e6e0); border-radius: 2px; animation: line-grow 620ms cubic-bezier(0.65, 0, 0.35, 1) 760ms forwards; }
-        .preloader.exit { animation: lift 560ms cubic-bezier(0.76, 0, 0.24, 1) forwards; }
-        @keyframes type-on { to { opacity: 1; } }
-        @keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-        @keyframes box-draw { to { stroke-dashoffset: 0; } }
-        @keyframes line-grow { to { width: 150px; } }
-        @keyframes lift { 0% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0 0 100% 0); opacity: 0.98; } }
-        @media (prefers-reduced-motion: reduce) { .preloader { display: none; } }
-    </style>
 </head>
 <body>
-    <div class="preloader" id="preloader" aria-hidden="true">
-        <div class="preloader-stage">
-            <svg aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="100" rx="2"></rect></svg>
-            <div class="preloader-mark"><span class="char">J</span><span class="char">R</span><span class="char">T</span><span class="dot">.</span><span class="preloader-cursor"></span></div>
-        </div>
-        <div class="preloader-line"></div>
-        <div class="preloader-tag"><span class="tw" data-text="Jhiro Ramir M. Tool — "></span><strong class="tw" data-text="Full-Stack Developer"></strong><span class="preloader-tag-caret"></span></div>
-    </div>
     <div id="app"></div>
     <script type="module" src="./asset/js/main.js"></script>
 </body>
