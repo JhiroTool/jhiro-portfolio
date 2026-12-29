@@ -10,18 +10,20 @@ export const site = {
 export const resume = {
     title: 'Full-Stack Developer',
     location: 'Open to internships, freelance work, and collaboration',
-    summary: 'Fourth-year BSIT-MWA student. Shipped a full e-commerce build, real-time alerting, and personal tools people actually use. Strongest skill: debugging end-to-end without giving up at the first stack trace.',
+    summary: 'Fourth-year BSIT-MWA student. Shipped a full e-commerce build, two open-source Android apps, real-time alerting, and personal tools people actually use. Strongest skill: debugging end-to-end without giving up at the first stack trace.',
     education: 'BSIT-MWA · 4th Year · Expected graduation 2026',
     major: 'Mobile and Web Application development',
     learning: ['Blazor Web Apps — components, state, build debugging', 'MAUI layouts & event handling across platforms'],
     focus: ['Web application development', 'Cross-platform application development', 'UI, debugging, and delivery'],
     strengths: ['Problem solving', 'Methodical debugging', 'User-focused interfaces', 'Clear collaboration'],
-    tools: ['PHP', 'Laravel', 'JavaScript', 'MySQL', 'C#', '.NET MAUI', 'Git'],
+    tools: ['PHP', 'Laravel', 'JavaScript', 'TypeScript', 'MySQL', 'C#', '.NET MAUI', 'React Native', 'Kotlin', 'Git'],
     hardwareSkills: ['Computer hardware', 'Computer networking', 'Network troubleshooting'],
     networkingSkill: 'Computer networking',
     hobbies: ['Reading manhwa', 'Music production', 'Meditation', 'Live nature walks with my dog'],
     conversation: ['The Blazor build error that took two days (and what it taught me)', 'Why I budget RAM like money', 'What disaster-response work taught me about edge cases'],
     projects: [
+        { title: 'Microverse', description: 'Offline-first Android sandbox for growing miniature ecosystems — deterministic terrain, weather, seasons and wildlife.', tools: 'React Native · TypeScript · SQLite' },
+        { title: 'NotifVault', description: 'Private Android notification vault — saves, folds and searches every notification on the device.', tools: 'React Native · TypeScript · Kotlin' },
         { title: 'Flower Shop', description: 'Full e-commerce flow — catalog, cart, orders, admin.', tools: 'PHP · MySQL · E-commerce' },
         { title: 'Rapid-Alert', description: 'Real-time emergency alerting with faster triage and clearer status.', tools: 'PHP · JavaScript · Notifications' },
         { title: 'Expense Tracker', description: 'Personal finance tracking built for real student budgets.', tools: 'JavaScript · PHP · MySQL' }
@@ -32,11 +34,14 @@ export const skills = [
     { icon: '01', label: 'PHP' },
     { icon: '02', label: 'Laravel' },
     { icon: '03', label: 'JavaScript' },
-    { icon: '04', label: 'MySQL' },
-    { icon: '05', label: 'C#' },
-    { icon: '06', label: '.NET MAUI' },
-    { icon: '07', label: 'HTML/CSS' },
-    { icon: '08', label: 'Git' }
+    { icon: '04', label: 'TypeScript' },
+    { icon: '05', label: 'React Native' },
+    { icon: '06', label: 'Kotlin' },
+    { icon: '07', label: 'MySQL' },
+    { icon: '08', label: 'C#' },
+    { icon: '09', label: '.NET MAUI' },
+    { icon: '10', label: 'HTML/CSS' },
+    { icon: '11', label: 'Git' }
 ];
 
 export const secondarySkills = [
@@ -57,9 +62,9 @@ export const expertise = [
     },
     {
         icon: '02',
-        title: 'MAUI apps',
-        description: 'Cross-platform UI that respects platform quirks instead of pretending they don\'t exist. Layouts, event handling, local data.',
-        technologies: ['C#', '.NET MAUI', 'SQLite']
+        title: 'Mobile apps',
+        description: 'Cross-platform UI that respects platform quirks instead of pretending they don\'t exist. Built Android apps with .NET MAUI, React Native and Kotlin, backed by local SQLite.',
+        technologies: ['C#', '.NET MAUI', 'TypeScript', 'React Native', 'Kotlin']
     },
     {
         icon: '03',
@@ -133,46 +138,57 @@ export const projects = [
     }
 ];
 
+// ── How to add a work ──────────────────────────────────────────────
+// Projects: add an object to the `projects` array below.
+// Apps: add an object to the `apps` array. Set `url` to the repo.
+// Add `download` for an APK link, and `featured: true` to highlight it.
+
 export const apps = [
+    {
+        icon: '🌍',
+        title: 'Microverse',
+        description: 'An offline-first Android app for growing miniature ecosystems. Shape terrain, plant vegetation, add animals, and watch a deterministic simulation respond to weather, seasons and your edits. Worlds live in a local SQLite database — no account, no backend.',
+        status: 'Live',
+        statusColor: '#34d399',
+        version: 'v1.1.0',
+        tags: ['TypeScript', 'React Native', 'Expo', 'SQLite', 'Skia'],
+        progress: 100,
+        featured: true,
+        url: 'https://github.com/JhiroTool/microverse',
+        download: 'https://github.com/JhiroTool/microverse/releases/download/v1.1.0/microverse-v1.1.0.apk'
+    },
+    {
+        icon: '🔔',
+        title: 'NotifVault',
+        description: 'A private notification vault for Android. NotifVault keeps a local copy of every notification — app, icon, title, text and time — so clearing the shade does not lose it. Search, star and filter by app. Everything stays on the phone.',
+        status: 'Live',
+        statusColor: '#34d399',
+        version: 'v1.1.0',
+        tags: ['TypeScript', 'React Native', 'Kotlin', 'Room / SQLite', 'Android'],
+        progress: 100,
+        featured: true,
+        url: 'https://github.com/JhiroTool/NotifVault',
+        download: 'https://github.com/JhiroTool/NotifVault/releases/download/v1.1.0/NotifVault-v1.1.0.apk'
+    },
+    {
+        icon: '🌐',
+        title: 'Portfolio 2.0',
+        description: 'This portfolio — rebuilt from scratch with a studio-dark design system, smooth interactions, and better performance. You\'re looking at it.',
+        status: 'Live',
+        statusColor: '#34d399',
+        tags: ['HTML/CSS', 'JavaScript', 'ES Modules'],
+        progress: 100,
+        url: 'https://github.com/JhiroTool/jhiro-portfolio'
+    },
     {
         icon: '📱',
         title: 'Rapid-Alert Mobile',
         description: 'Cross-platform mobile app for real-time emergency alerts built with .NET MAUI. Native push notifications, offline-first design, and location-based triage.',
         status: 'In development',
-        statusColor: '#f97316',
+        statusColor: '#f59e0b',
         tags: ['C#', '.NET MAUI', 'SQLite', 'Push Notifications'],
         progress: 75,
         url: null
-    },
-    {
-        icon: '🌐',
-        title: 'Portfolio 2.0',
-        description: 'This portfolio — rebuilt from scratch with a fresh design system, smoother interactions, and better performance. You\'re looking at it.',
-        status: 'Live',
-        statusColor: '#0ea5e9',
-        tags: ['HTML/CSS', 'JavaScript', 'ES Modules'],
-        progress: 100,
-        url: 'https://github.com/JhiroTool/portfolio'
-    },
-    {
-        icon: '💰',
-        title: 'Expense Tracker Pro',
-        description: 'An upgraded version of the original Expense Tracker with budget forecasting, category analytics, and dark mode. Built for students who want honest numbers.',
-        status: 'In development',
-        statusColor: '#f97316',
-        tags: ['JavaScript', 'PHP', 'MySQL', 'Chart.js'],
-        progress: 45,
-        url: null
-    },
-    {
-        icon: '🤖',
-        title: 'AI Study Buddy',
-        description: 'A conversational study assistant that helps with debugging, code review, and concept explanations. Built to learn how AI chat UX actually works.',
-        status: 'Coming soon',
-        statusColor: '#9ca3af',
-        tags: ['JavaScript', 'APIs', 'AI'],
-        progress: 15,
-        url: 'https://github.com/JhiroTool/ChatBot'
     }
 ];
 

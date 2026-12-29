@@ -36,7 +36,7 @@ export function renderNavigation() {
 }
 
 export function renderHero() {
-    const tickerItems = ['PHP & LARAVEL', '.NET MAUI', 'BLAZOR', 'MYSQL', 'C#', 'JAVASCRIPT', 'NETWORKING', 'HARDWARE'];
+    const tickerItems = ['PHP & LARAVEL', '.NET MAUI', 'REACT NATIVE', 'TYPESCRIPT', 'KOTLIN', 'MYSQL', 'C#', 'JAVASCRIPT', 'NETWORKING', 'HARDWARE'];
     const tickerRow = tickerItems.map((item) => `<span>${item}</span><i aria-hidden="true">✦</i>`).join('');
 
     return `<section id="hero">
@@ -93,7 +93,7 @@ export function renderHero() {
         </div>
 
         <div class="hero-proof" aria-label="Portfolio highlights">
-            <div><strong>5 projects shipped</strong><span>Civic tech · MAUI · web systems</span></div>
+            <div><strong>7 builds shipped</strong><span>Android apps · MAUI · web systems</span></div>
             <div><strong>Debug-first mindset</strong><span>Blazor builds, Laravel configs, RAM budgets</span></div>
             <div><strong>Hardware &amp; networking</strong><span>Systems from rack to browser</span></div>
             <div><strong>Graduating 2026</strong><span>Open to internships and freelance</span></div>
@@ -145,12 +145,12 @@ export function renderResume() {
 
 export function renderApps() {
     return `<section id="apps">
-        <div class="reveal"><h2 class="section-title">Tools I'm<br>building.</h2><p class="section-subtitle">Personal apps and side projects — some live, some in progress, all made with care.</p></div>
+        <div class="reveal"><h2 class="section-title">Apps I've<br>shipped.</h2><p class="section-subtitle">Real Android apps you can install today, plus the side projects in progress. All open source on GitHub.</p></div>
         <div class="apps-grid">${apps.map((app, index) => `
-            <article class="app-card reveal${index ? ` reveal-delay-${index}` : ''}">
+            <article class="app-card${app.featured ? ' is-featured' : ''} reveal${index ? ` reveal-delay-${index}` : ''}">
                 <div class="app-header">
                     <span class="app-icon">${escapeHTML(app.icon)}</span>
-                    <span class="app-status" style="background: ${escapeHTML(app.statusColor)}20; color: ${escapeHTML(app.statusColor)}; border: 1px solid ${escapeHTML(app.statusColor)}40;">${escapeHTML(app.status)}</span>
+                    <span class="app-status" style="background: ${escapeHTML(app.statusColor)}20; color: ${escapeHTML(app.statusColor)}; border: 1px solid ${escapeHTML(app.statusColor)}40;">${escapeHTML(app.status)}${app.version ? ` · ${escapeHTML(app.version)}` : ''}</span>
                 </div>
                 <h3 class="app-title">${escapeHTML(app.title)}</h3>
                 <p class="app-desc">${escapeHTML(app.description)}</p>
@@ -159,9 +159,14 @@ export function renderApps() {
                     <span class="app-progress-label">${app.progress}% complete</span>
                 </div>
                 <div class="app-tags">${app.tags.map((tag) => `<span class="app-tag">${escapeHTML(tag)}</span>`).join('')}</div>
-                ${app.url ? `<a class="app-link" href="${escapeHTML(app.url)}" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a>` : '<span class="app-link disabled">Coming soon</span>'}
+                <div class="app-actions">
+                    ${app.url ? `<a class="app-link" href="${escapeHTML(app.url)}" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>` : ''}
+                    ${app.download ? `<a class="app-download" href="${escapeHTML(app.download)}" target="_blank" rel="noreferrer">Download APK <span aria-hidden="true">↓</span></a>` : ''}
+                    ${!app.url ? '<span class="app-link disabled">Coming soon</span>' : ''}
+                </div>
             </article>
         `).join('')}</div>
+        <div class="apps-foot reveal"><a href="${site.github}" class="btn-secondary" target="_blank" rel="noreferrer">See all works on GitHub <span aria-hidden="true">↗</span></a></div>
     </section>`;
 }
 
