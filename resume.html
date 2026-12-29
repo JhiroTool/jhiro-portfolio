@@ -32,6 +32,7 @@
         body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.5; }
         .toolbar { display: flex; justify-content: space-between; align-items: center; width: min(880px, calc(100% - 40px)); margin: 24px auto 0; color: var(--muted); font-size: 13px; }
         .toolbar a, .toolbar button { color: var(--accent); font: inherit; font-weight: 700; text-decoration: none; }
+        .toolbar-actions { display: flex; align-items: center; gap: 16px; }
         .toolbar button { padding: 9px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
         .toolbar button:hover { border-color: var(--accent); color: var(--ink); }
 
@@ -101,43 +102,43 @@
         }
 
         /* ── Print: keep the exact on-screen layout, fill one A4 page ── */
-        @page { size: A4; margin: 9mm 10mm; }
+        @page { size: A4; margin: 8mm 9mm; }
         @media print {
             /* Light paper version for print, same purple accent */
             :root { --paper: #fff; --paper-deep: #fff; --ink: #1b1b1f; --muted: #5b5f66; --faint: #8a8f98; --line: #e2e0e8; --accent: #7c3aed; --accent-dark: #6d28d9; --accent-soft: #f1edff; --warm: #a78bfa; }
             html, body { background: #fff; }
             .toolbar { display: none; }
             /* Fill the full printable sheet (297mm − 18mm margins = 279mm) */
-            .resume-page { width: 100%; min-height: 279mm; margin: 0; padding: 0 0 2px; background: #fff; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; }
-            .resume-page::before { border-radius: 0; }
+            .resume-page { width: 100%; margin: 0; padding: 0 0 2px; background: #fff; border: 0; border-radius: 0; box-shadow: none; display: block; }
+            .resume-page::before { height: 4px; border-radius: 0; }
             .resume-page::before { margin: 0; height: 5px; }
-            body { font-size: 12px; line-height: 1.5; }
-            h1 { font-size: 36px; }
-            .role { font-size: 15px; margin-bottom: 14px; }
+            body { font-size: 11.5px; line-height: 1.45; }
+            h1 { font-size: 34px; }
+            .role { font-size: 14.5px; margin-bottom: 10px; }
             .contact { font-size: 12px; gap: 6px 18px; }
             .contact span { font-size: 11.5px; }
-            .header-grid { grid-template-columns: 1fr auto; gap: 32px; padding: 12px 0 18px; }
-            .resume-photo { width: 100px; }
-            .intro { margin-bottom: 18px; padding: 12px 16px; font-size: 12.5px; }
-            /* Let the body stretch so the closing lands at the page bottom */
-            .content-grid { grid-template-columns: 0.8fr 1.2fr; gap: 40px; flex: 1; align-content: start; }
-            section { margin-bottom: 18px; break-inside: avoid; }
-            h2 { font-size: 11px; padding-bottom: 7px; margin-bottom: 12px; }
-            h3 { font-size: 14px; }
-            .item { margin-bottom: 15px; break-inside: avoid; }
-            .item-meta { font-size: 10.5px; }
-            .item p { font-size: 11.5px; }
-            ul { font-size: 11.5px; gap: 7px; }
+            .header-grid { grid-template-columns: 1fr auto; gap: 32px; padding: 10px 0 13px; }
+            .resume-photo { width: 90px; }
+            .intro { margin-bottom: 15px; padding: 10px 15px; font-size: 12px; }
+            .content-grid { display: block; column-count: 2; column-gap: 36px; }
+            section { margin-bottom: 13px; break-inside: avoid; }
+            h2 { font-size: 10.5px; padding-bottom: 5px; margin-bottom: 10px; }
+            h3 { font-size: 13.5px; }
+            .item { margin-bottom: 10px; break-inside: avoid; }
+            .item-meta { font-size: 10px; }
+            .item p { font-size: 10.8px; }
+            ul { font-size: 10.8px; gap: 4px; }
+            .detail li { font-size: 10.5px; }
             .tag { font-size: 10.5px; padding: 4px 8px; }
             .project-link { font-size: 10.5px; margin-top: 3px; }
-            .closing { padding-top: 12px; margin-top: auto; font-size: 11px; align-items: flex-start; }
-            .closing-quote { margin-left: 10px; font-size: 10.5px; }
+            .closing { padding-top: 8px; margin-top: 10px; font-size: 10.5px; align-items: flex-start; break-inside: avoid; }
+            .closing-quote { display: none; }
             a { color: inherit; }
         }
     </style>
 </head>
 <body>
-    <div class="toolbar"><a href="./index.html">← Back to portfolio</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+    <div class="toolbar"><a href="./index.html">← Back to portfolio</a><span class="toolbar-actions"><a href="./resume.pdf" download="Jhiro-Ramir-M-Tool-Resume.pdf">Download PDF ↓</a><button type="button" onclick="window.print()">Print</button></span></div>
     <main class="resume-page">
         <header class="header-grid">
             <div>
@@ -170,10 +171,6 @@
                     <div class="item"><h3>Flower Shop</h3><p class="item-meta">PHP · MySQL · E-commerce</p><p>Complete shop flow — catalog, cart, orders, and the admin side. My newest build, where everything I learned about PHP clicked into place.</p><ul class="detail"><li>Product catalog with categories, cart logic, and order lifecycle</li><li>Admin-side order management and stock handling</li></ul><a class="project-link" href="https://github.com/JhiroTool/flower-shop">github.com/JhiroTool/flower-shop ↗</a></div>
                     <div class="item"><h3>Rapid-Alert</h3><p class="item-meta">PHP · JavaScript · Notifications</p><p>Real-time emergency alerting — faster triage, clearer status, fewer clicks between a report and people being warned.</p><ul class="detail"><li>Alert status pipeline: report → triage → broadcast</li><li>Notification flow designed for time-critical use</li></ul></div>
                     <div class="item"><h3>Expense Tracker</h3><p class="item-meta">JavaScript · PHP · MySQL</p><p>Personal finance tracking built for real student budgets — categories, monthly views, honest numbers.</p><ul class="detail"><li>Category budgets with monthly summaries</li><li>CRUD flows kept deliberately simple</li></ul></div>
-                </section>
-                <section><h2>Additional work</h2>
-                    <div class="item"><h3>ChatBot</h3><p class="item-meta">JavaScript · APIs · UI</p><p>Conversational bot experiment — prompts, response handling, and the logic in between.</p><a class="project-link" href="https://github.com/JhiroTool/ChatBot">github.com/JhiroTool/ChatBot ↗</a></div>
-                    <div class="item"><h3>Resort ni Roca</h3><p class="item-meta">PHP · HTML/CSS · Booking</p><p>Booking and information site for a local resort — rooms, rates, and a working inquiry flow.</p><a class="project-link" href="https://github.com/JhiroTool/Resort-ni-roca">github.com/JhiroTool/Resort-ni-roca ↗</a></div>
                 </section>
             </div>
         </div>
