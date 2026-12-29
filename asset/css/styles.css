@@ -306,6 +306,13 @@ section { position: relative; padding: 92px 0; scroll-margin-top: 72px; }
 .app-download { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 8px 14px; color: #fff; background: var(--accent-dark); border: 1px solid var(--accent); border-radius: 4px; font-size: 12.5px; font-weight: 700; text-decoration: none; position: relative; z-index: 3; transition: background 180ms ease, transform 180ms ease; }
 .app-download:hover, .app-download:focus-visible { background: var(--accent); transform: translateY(-2px); }
 .apps-foot { display: flex; justify-content: center; margin-top: 28px; }
+.app-card.is-next { display: flex; align-items: center; justify-content: center; min-height: 280px; text-align: center; text-decoration: none; background: transparent; border: 1px dashed rgba(232, 230, 224, 0.22); }
+.app-card.is-next:hover { background: rgba(139, 92, 246, 0.05); border-color: var(--accent); box-shadow: none; }
+.app-next-inner { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 320px; }
+.app-next-icon { display: grid; place-items: center; width: 42px; height: 42px; color: var(--accent); font-family: var(--mono); font-size: 22px; background: var(--accent-soft); border-radius: 6px; }
+.app-card.is-next .app-title { margin: 0; }
+.app-card.is-next .app-desc { margin: 0; }
+.app-card.is-next .app-link { margin-top: 4px; }
 
 /* Resume */
 .resume-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(35px, 7vw, 90px); align-items: start; }

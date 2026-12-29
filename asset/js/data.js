@@ -38,45 +38,48 @@ export const skills = [
     { icon: '05', label: 'React Native' },
     { icon: '06', label: 'Kotlin' },
     { icon: '07', label: 'MySQL' },
-    { icon: '08', label: 'C#' },
-    { icon: '09', label: '.NET MAUI' },
-    { icon: '10', label: 'HTML/CSS' },
-    { icon: '11', label: 'Git' }
+    { icon: '08', label: 'SQLite' },
+    { icon: '09', label: 'C#' },
+    { icon: '10', label: '.NET MAUI' },
+    { icon: '11', label: 'HTML/CSS' },
+    { icon: '12', label: 'Git' }
 ];
 
 export const secondarySkills = [
-    { icon: '09', label: 'REST APIs' },
-    { icon: '10', label: 'Authentication' },
-    { icon: '11', label: 'CRUD workflows' },
-    { icon: '12', label: 'Responsive UI' },
-    { icon: '13', label: 'Debugging' },
-    { icon: '14', label: 'Database design' }
+    { icon: '13', label: 'Android' },
+    { icon: '14', label: 'Expo' },
+    { icon: '15', label: 'Room' },
+    { icon: '16', label: 'Skia' },
+    { icon: '17', label: 'REST APIs' },
+    { icon: '18', label: 'Vitest' },
+    { icon: '19', label: 'Debugging' },
+    { icon: '20', label: 'Database design' }
 ];
 
 export const expertise = [
     {
         icon: '01',
         title: 'Web systems',
-        description: 'Laravel apps with auth, role-based access, and reporting. Built one for disaster response — the requirements were messy and that was the point.',
-        technologies: ['PHP', 'Laravel', 'MySQL']
+        description: 'Shipped full-stack PHP and Laravel builds: auth, role-based access, orders, admin panels and reporting. Used in Flower Shop, Rapid-Alert and Resort ni Roca.',
+        technologies: ['PHP', 'Laravel', 'JavaScript', 'MySQL']
     },
     {
         icon: '02',
-        title: 'Mobile apps',
-        description: 'Cross-platform UI that respects platform quirks instead of pretending they don\'t exist. Built Android apps with .NET MAUI, React Native and Kotlin, backed by local SQLite.',
-        technologies: ['C#', '.NET MAUI', 'TypeScript', 'React Native', 'Kotlin']
+        title: 'Android apps',
+        description: 'Built and released two open-source Android apps: Microverse and NotifVault. React Native and TypeScript on top, Kotlin services and a local SQLite store underneath.',
+        technologies: ['TypeScript', 'React Native', 'Kotlin', 'Android', 'SQLite']
     },
     {
         icon: '03',
-        title: 'Debugging & hardware',
-        description: 'Blazor build failures, Laravel config mismatches, and RAM budgeting on cheap hardware. If it breaks, I want to know exactly why.',
-        technologies: ['Blazor', 'Debugging', 'Git']
+        title: 'Data & storage',
+        description: 'Designed relational schemas, migrations and CRUD flows for both web and mobile: Room/SQLite on the phone, MySQL on the server, with search, filtering and local backups.',
+        technologies: ['MySQL', 'SQLite', 'Room', 'Database design']
     },
     {
         icon: '04',
-        title: 'Networking',
-        description: 'Wired and wireless networks, device configuration, and routing — keeping systems connected from the rack to the browser.',
-        technologies: ['Computer networking', 'Network troubleshooting', 'Hardware']
+        title: 'Debugging & testing',
+        description: 'Reproduce first, fix second. I read stack traces to the end, write unit and integration tests, and keep builds working across Blazor, Laravel and Android.',
+        technologies: ['Debugging', 'Vitest', 'Git', 'Blazor']
     }
 ];
 
@@ -179,16 +182,6 @@ export const apps = [
         tags: ['HTML/CSS', 'JavaScript', 'ES Modules'],
         progress: 100,
         url: 'https://github.com/JhiroTool/jhiro-portfolio'
-    },
-    {
-        icon: '📱',
-        title: 'Rapid-Alert Mobile',
-        description: 'Cross-platform mobile app for real-time emergency alerts built with .NET MAUI. Native push notifications, offline-first design, and location-based triage.',
-        status: 'In development',
-        statusColor: '#f59e0b',
-        tags: ['C#', '.NET MAUI', 'SQLite', 'Push Notifications'],
-        progress: 75,
-        url: null
     }
 ];
 

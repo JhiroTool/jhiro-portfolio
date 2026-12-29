@@ -1,4 +1,4 @@
-import { apps, expertise, projects, resume, secondarySkills, site, skills, values } from './data.js';
+import { apps, expertise, projects, resume, secondarySkills, site, skills } from './data.js';
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
     '&': '&amp;',
@@ -28,7 +28,6 @@ export function renderNavigation() {
             <li><a href="#projects">Work</a></li>
             <li><a href="#apps">Apps</a></li>
             <li><a href="#resume">Resume</a></li>
-            <li><a href="#testimonials">Values</a></li>
             <li><a href="./games.html">Games</a></li>
             <li><a href="#contact" class="nav-cta">Let's talk</a></li>
         </ul>
@@ -112,7 +111,6 @@ export function renderAbout() {
                 <p><strong>Major:</strong> Mobile and Web Application development — the coursework behind the PHP systems, MAUI apps, and database work on this page. <strong>Currently learning:</strong> Blazor Web Apps and deeper MAUI platform work.</p>
                 <p><strong>Also good at:</strong> Computer networking and computer hardware — building and troubleshooting systems from the rack to the browser.</p>
                 <div class="about-hobbies"><div class="about-hobby"><span class="about-hobby-icon">📖</span><div><strong>Reading manhwa</strong><span>Comfort reading between builds</span></div></div><div class="about-hobby"><span class="about-hobby-icon">🎧</span><div><strong>Music production</strong><span>Good audio balance, careful mixes</span></div></div><div class="about-hobby"><span class="about-hobby-icon">🧘</span><div><strong>Meditation</strong><span>Mindfulness for high-pressure days</span></div></div><div class="about-hobby"><span class="about-hobby-icon">🐕</span><div><strong>Nature walks</strong><span>Long walks with my dog</span></div></div></div>
-                <div class="about-stats"><div class="stat-item"><div class="stat-number">20+</div><div class="stat-label">Manhwa series read</div></div><div class="stat-item"><div class="stat-number">3</div><div class="stat-label">Platforms targeted</div></div><div class="stat-item"><div class="stat-number">0</div><div class="stat-label">Skipped error logs</div></div></div>
             </div>
         </div>
     </section>`;
@@ -120,7 +118,7 @@ export function renderAbout() {
 
 export function renderSkills() {
     return `<section id="skills">
-        <div class="reveal"><h2 class="section-title">The stack,<br>honestly.</h2><p class="section-subtitle">Not a wall of logos I touched once. These are tools I can defend in a code review.</p></div>
+        <div class="reveal"><h2 class="section-title">The stack,<br>honestly.</h2><p class="section-subtitle">Tools I used to ship real work — not a wall of logos I touched once.</p></div>
         <div class="skills-marquee-wrapper"><div class="skills-track">${renderSkillChips(skills)}</div><div class="skills-track">${renderSkillChips(secondarySkills)}</div></div>
         <div class="expertise-grid">${expertise.map((item, index) => `<div class="expertise-card reveal${index ? ` reveal-delay-${index}` : ''}"><div class="expertise-icon">${escapeHTML(item.icon)}</div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p><div class="tech-stack">${renderTechTags(item.technologies)}</div></div>`).join('')}</div>
     </section>`;
@@ -165,15 +163,17 @@ export function renderApps() {
                     ${!app.url ? '<span class="app-link disabled">Coming soon</span>' : ''}
                 </div>
             </article>
-        `).join('')}</div>
+        `).join('')}
+            <a class="app-card is-next reveal" href="${site.github}" target="_blank" rel="noreferrer">
+                <div class="app-next-inner">
+                    <span class="app-next-icon" aria-hidden="true">+</span>
+                    <h3 class="app-title">Next app in the works</h3>
+                    <p class="app-desc">New Android and web tools are on the way. Follow the build on GitHub.</p>
+                    <span class="app-link">See all repos <span aria-hidden="true">↗</span></span>
+                </div>
+            </a>
+        </div>
         <div class="apps-foot reveal"><a href="${site.github}" class="btn-secondary" target="_blank" rel="noreferrer">See all works on GitHub <span aria-hidden="true">↗</span></a></div>
-    </section>`;
-}
-
-export function renderValues() {
-    return `<section id="testimonials">
-        <div class="reveal"><h2 class="section-title">Habits I<br>actually keep.</h2><p class="section-subtitle">Not slogans. The routines that survived contact with real deadlines.</p></div></div>
-        <div class="testimonials-track">${values.map((value, index) => `<div class="testimonial-card reveal${index ? ` reveal-delay-${index}` : ''}"><div class="testimonial-quote">“${escapeHTML(value.quote)}”</div><div class="testimonial-author"><div class="testimonial-avatar">${escapeHTML(value.number)}</div><div><div class="testimonial-name">${escapeHTML(value.title)}</div><div class="testimonial-role">${escapeHTML(value.description)}</div></div></div></div>`).join('')}</div>
     </section>`;
 }
 
@@ -189,5 +189,5 @@ export function renderFooter() {
 }
 
 export function renderApp() {
-    return `<a class="skip-link" href="#main-content">Skip to content</a>${renderNavigation()}<main id="main-content">${renderHero()}${renderAbout()}${renderSkills()}${renderProjects()}${renderApps()}${renderResume()}${renderValues()}${renderContact()}</main>${renderFooter()}`;
+    return `<a class="skip-link" href="#main-content">Skip to content</a>${renderNavigation()}<main id="main-content">${renderHero()}${renderAbout()}${renderSkills()}${renderProjects()}${renderApps()}${renderResume()}${renderContact()}</main>${renderFooter()}`;
 }
