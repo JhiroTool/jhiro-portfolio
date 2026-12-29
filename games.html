@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recess — JRT.</title>
+    <meta name="description" content="Small games, honest code. Reaction test, memory match, and a typing run — built with the same debug-first care as everything else on this site.">
+    <meta name="theme-color" content="#f7f7f4">
+    <link rel="icon" type="image/svg+xml" href="./asset/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="./asset/img/jhiro-portrait.webp" fetchpriority="high">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@700;800&display=swap">
+    <link rel="stylesheet" href="./asset/css/styles.css">
+    <style>
+        body { min-height: 100vh; }
+        .games-nav { display: flex; align-items: center; justify-content: space-between; width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 20px 0; }
+        @media (max-width: 800px) { .games-nav { width: min(100% - 32px, 1180px); } }
+    </style>
+</head>
+<body>
+    <div class="games-nav">
+        <a class="nav-logo" href="./index.html"><img class="nav-logo-photo" src="./asset/img/jhiro-portrait.webp" alt="Jhiro Ramir M. Tool" onerror="this.onerror=null;this.src='./asset/img/jhiro-portrait-fb.webp'">JRT.</a>
+        <div class="nav-links"><a href="./index.html">← Back to portfolio</a></div>
+    </div>
+    <main id="games-root" class="games-page"></main>
+    <footer><div class="footer-left">© 2026 Jhiro Ramir M. Tool. Hand-coded HTML, CSS, and JS — no frameworks, no tracking.</div><div class="footer-socials"><a href="https://github.com/JhiroTool" class="social-link" aria-label="GitHub" target="_blank" rel="noreferrer">GH</a><a href="mailto:tooljm@students.nu-lipa.edu.ph" class="social-link" aria-label="Email">@</a></div></footer>
+    <script type="module" src="./asset/js/games.js"></script>
+</body>
+</html>

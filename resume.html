@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resume of Jhiro Ramir M. Tool — fourth-year BSIT-MWA student. PHP and Laravel systems, .NET MAUI apps, methodical debugging.">
+    <title>Jhiro Ramir M. Tool — Resume</title>
+    <link rel="icon" type="image/svg+xml" href="./asset/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #ffffff;
+            --ink: #1b2523;
+            --muted: #5b6662;
+            --line: #dde3e0;
+            --accent: #1e6b5b;
+            --accent-dark: #12473c;
+            --accent-soft: #e4f1ec;
+            --warm: #c66b3d;
+            --serif: "Playfair Display", Georgia, serif;
+            --sans: Inter, Arial, sans-serif;
+            --mono: "JetBrains Mono", Consolas, monospace;
+        }
+        * { box-sizing: border-box; }
+        html { background: #eef0ee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { margin: 0; color: var(--ink); background: #eef0ee; font-family: var(--sans); line-height: 1.5; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; width: min(880px, calc(100% - 40px)); margin: 24px auto 0; color: var(--muted); font-size: 13px; }
+        .toolbar a, .toolbar button { color: var(--accent-dark); font: inherit; font-weight: 700; text-decoration: none; }
+        .toolbar button { padding: 9px 14px; background: #fff; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; }
+        .toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ── The sheet ── */
+        .resume-page {
+            position: relative;
+            width: min(880px, calc(100% - 40px));
+            margin: 18px auto 48px;
+            padding: 0 56px 44px;
+            background: var(--paper);
+            box-shadow: 0 24px 70px rgba(27, 37, 35, 0.14);
+        }
+        /* Brand bar — teal → warm, echoes the portfolio */
+        .resume-page::before { content: ""; display: block; height: 6px; margin: 0 -56px; background: linear-gradient(90deg, var(--accent-dark), var(--accent) 55%, var(--warm)); }
+
+        /* ── Header ── */
+        .header-grid { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: start; padding: 34px 0 24px; }
+        .eyebrow { display: none; }
+        h1 { margin: 0 0 6px; font-family: var(--serif); font-size: clamp(36px, 5.4vw, 54px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+        .role { margin: 0 0 16px; color: var(--accent-dark); font-size: 16px; font-weight: 700; }
+        .contact { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 12.5px; }
+        .contact a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--accent); }
+        .contact span { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.02em; }
+        .photo-frame { position: relative; margin-top: 6px; }
+        .resume-photo { display: block; width: 122px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 15%; padding: 5px; background: var(--accent-soft); border: 1px solid var(--line); box-shadow: 0 14px 32px -10px rgba(18, 71, 60, 0.35); }
+        .photo-frame::after { content: ""; position: absolute; right: -9px; bottom: -9px; z-index: -1; width: 70%; height: 55%; border-right: 2px solid var(--warm); border-bottom: 2px solid var(--warm); }
+
+        /* ── Intro ── */
+        .intro { max-width: 700px; margin: 0 0 26px; padding: 14px 18px; color: var(--ink); font-size: 14.5px; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+
+        /* ── Two-column body ── */
+        .content-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 44px; align-items: start; }
+        section { margin-bottom: 24px; }
+        h2 { display: flex; align-items: center; gap: 8px; padding-bottom: 7px; margin: 0 0 12px; color: var(--accent-dark); font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+        h2::before { content: ""; width: 7px; height: 7px; background: var(--warm); flex: 0 0 auto; }
+        h3 { margin: 0 0 3px; font-size: 14.5px; line-height: 1.3; }
+        .item { margin-bottom: 15px; }
+        .item:last-child { margin-bottom: 0; }
+        .item-meta { margin-bottom: 4px; color: var(--warm); font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em; }
+        .item p { margin: 0; color: var(--muted); font-size: 12.5px; }
+        ul { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; color: var(--muted); font-size: 12.5px; }
+        ul li { padding-left: 16px; position: relative; }
+        ul li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); font-size: 11px; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag { padding: 4px 8px; color: var(--accent-dark); font-family: var(--mono); font-size: 10.5px; font-weight: 700; background: var(--accent-soft); border: 1px solid rgba(30, 107, 91, 0.18); border-radius: 3px; }
+        .project-link { display: inline-block; margin-top: 3px; color: var(--accent-dark); font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(30, 107, 91, 0.4); }
+        .detail { margin-top: 6px; }
+        .detail li { font-size: 11.5px; }
+        .coursework { margin: 8px 0 0; color: var(--muted); font-size: 11.5px; }
+        .coursework strong { color: var(--ink); }
+
+        .closing { display: flex; justify-content: space-between; gap: 20px; padding-top: 16px; margin-top: 8px; color: var(--muted); font-size: 11.5px; border-top: 1px solid var(--line); align-items: center; }
+        .closing .mark { color: var(--accent); font-family: var(--mono); font-weight: 700; letter-spacing: 0.1em; }
+        .closing-quote { margin-left: 12px; font-family: var(--serif); font-style: italic; color: var(--accent-dark); font-size: 12px; letter-spacing: 0.02em; }
+
+        /* ── Small screens (screen only — never during print) ── */
+        @media screen and (max-width: 720px) {
+            .toolbar, .resume-page { width: min(100% - 24px, 880px); }
+            .resume-page { margin-top: 12px; padding: 0 24px 32px; }
+            .resume-page::before { margin: 0 -24px; }
+            .header-grid { grid-template-columns: 1fr; gap: 20px; }
+            .photo-frame { margin-top: 0; }
+            .resume-photo { width: 96px; }
+            .content-grid { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        /* ── Print: keep the exact on-screen layout, fill one A4 page ── */
+        @page { size: A4; margin: 9mm 10mm; }
+        @media print {
+            html, body { background: #fff; }
+            .toolbar { display: none; }
+            /* Fill the full printable sheet (297mm − 18mm margins = 279mm) */
+            .resume-page { width: 100%; min-height: 279mm; margin: 0; padding: 0 0 2px; box-shadow: none; display: flex; flex-direction: column; }
+            .resume-page::before { margin: 0; height: 5px; }
+            body { font-size: 12px; line-height: 1.5; }
+            h1 { font-size: 36px; }
+            .role { font-size: 15px; margin-bottom: 14px; }
+            .contact { font-size: 12px; gap: 6px 18px; }
+            .contact span { font-size: 11.5px; }
+            .header-grid { grid-template-columns: 1fr auto; gap: 32px; padding: 12px 0 18px; }
+            .resume-photo { width: 100px; }
+            .intro { margin-bottom: 18px; padding: 12px 16px; font-size: 12.5px; }
+            /* Let the body stretch so the closing lands at the page bottom */
+            .content-grid { grid-template-columns: 0.8fr 1.2fr; gap: 40px; flex: 1; align-content: start; }
+            section { margin-bottom: 18px; break-inside: avoid; }
+            h2 { font-size: 11px; padding-bottom: 7px; margin-bottom: 12px; }
+            h3 { font-size: 14px; }
+            .item { margin-bottom: 15px; break-inside: avoid; }
+            .item-meta { font-size: 10.5px; }
+            .item p { font-size: 11.5px; }
+            ul { font-size: 11.5px; gap: 7px; }
+            .tag { font-size: 10.5px; padding: 4px 8px; }
+            .project-link { font-size: 10.5px; margin-top: 3px; }
+            .closing { padding-top: 12px; margin-top: auto; font-size: 11px; align-items: flex-start; }
+            .closing-quote { margin-left: 10px; font-size: 10.5px; }
+            a { color: inherit; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar"><a href="./index.html">← Back to portfolio</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+    <main class="resume-page">
+        <header class="header-grid">
+            <div>
+                <h1>Jhiro Ramir M. Tool</h1>
+                <p class="role">Full-Stack Developer</p>
+                <div class="contact">
+                    <a href="mailto:tooljm@students.nu-lipa.edu.ph">tooljm@students.nu-lipa.edu.ph</a>
+                    <a href="https://github.com/JhiroTool">github.com/JhiroTool</a>
+                    <span>BSIT-MWA · 4th Year</span>
+                </div>
+            </div>
+            <div class="photo-frame"><img class="resume-photo" src="./asset/img/jhiro-portrait.webp" alt="Portrait of Jhiro Ramir M. Tool" onerror="this.onerror=null;this.src='./asset/img/jhiro-portrait-fb.webp'"></div>
+        </header>
+
+        <p class="intro">Fourth-year BSIT-MWA student. I've shipped a full e-commerce build, real-time emergency alerting, and personal tools people actually use — and I read error messages all the way to the end.</p>
+
+        <div class="content-grid">
+            <div>
+                <section><h2>Education</h2><div class="item"><h3>BSIT-MWA</h3><p class="item-meta">Mobile and Web Application track, graduating 2026</p><p>Application development, software problem solving, and user-centered digital experiences.</p></div></section>
+                <section><h2>Hardware &amp; networking</h2><div class="item"><h3>Computer networking</h3><p class="item-meta">Network troubleshooting · hardware &amp; devices</p><p>Wired and wireless network architecture, device configuration, and hardware troubleshooting — the backbone of everything running between code and the user.</p></div><div class="item"><h3>Computer hardware</h3><p class="item-meta">Components, build &amp; maintenance</p><p>Assembling and maintaining PC builds, working with components from CPU to PSU, and keeping systems running reliably under real-world loads.</p></div></section>
+                <section><h2>Focus areas</h2><ul><li>Web application development</li><li>Cross-platform application development</li><li>UI, debugging, and delivery</li></ul></section>
+                <section><h2>Strengths</h2><ul><li>Methodical debugging — reproduce first, fix second</li><li>Cross-platform thinking (Android + Windows from one codebase)</li><li>Clear commit messages and documentation</li></ul></section>
+                <section><h2>Core tools</h2><div class="tag-list"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">C#</span><span class="tag">.NET MAUI</span><span class="tag">HTML/CSS</span><span class="tag">Git</span></div></section>
+                <section><h2>Currently learning</h2><ul><li>Blazor Web Apps — components, state, and build debugging</li><li>MAUI layouts &amp; event handling across platforms</li></ul></section>
+            </div>
+            <div>
+                <section><h2>Selected work</h2>
+                    <div class="item"><h3>Flower Shop</h3><p class="item-meta">PHP · MySQL · E-commerce</p><p>Complete shop flow — catalog, cart, orders, and the admin side. My newest build, where everything I learned about PHP clicked into place.</p><ul class="detail"><li>Product catalog with categories, cart logic, and order lifecycle</li><li>Admin-side order management and stock handling</li></ul><a class="project-link" href="https://github.com/JhiroTool/flower-shop">github.com/JhiroTool/flower-shop ↗</a></div>
+                    <div class="item"><h3>Rapid-Alert</h3><p class="item-meta">PHP · JavaScript · Notifications</p><p>Real-time emergency alerting — faster triage, clearer status, fewer clicks between a report and people being warned.</p><ul class="detail"><li>Alert status pipeline: report → triage → broadcast</li><li>Notification flow designed for time-critical use</li></ul></div>
+                    <div class="item"><h3>Expense Tracker</h3><p class="item-meta">JavaScript · PHP · MySQL</p><p>Personal finance tracking built for real student budgets — categories, monthly views, honest numbers.</p><ul class="detail"><li>Category budgets with monthly summaries</li><li>CRUD flows kept deliberately simple</li></ul></div>
+                </section>
+                <section><h2>Additional work</h2>
+                    <div class="item"><h3>ChatBot</h3><p class="item-meta">JavaScript · APIs · UI</p><p>Conversational bot experiment — prompts, response handling, and the logic in between.</p><a class="project-link" href="https://github.com/JhiroTool/ChatBot">github.com/JhiroTool/ChatBot ↗</a></div>
+                    <div class="item"><h3>Resort ni Roca</h3><p class="item-meta">PHP · HTML/CSS · Booking</p><p>Booking and information site for a local resort — rooms, rates, and a working inquiry flow.</p><a class="project-link" href="https://github.com/JhiroTool/Resort-ni-roca">github.com/JhiroTool/Resort-ni-roca ↗</a></div>
+                </section>
+            </div>
+        </div>
+        <div class="closing"><span>Open to internships and freelance work — full project details on the portfolio site.</span><span class="mark">JRT.</span><span class="closing-quote">“A smooth sea never made a skilled sailor.”</span></div>
+    </main>
+</body>
+</html>
