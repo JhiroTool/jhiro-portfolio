@@ -36,23 +36,74 @@ export function renderNavigation() {
 }
 
 export function renderHero() {
+    const tickerItems = ['PHP & LARAVEL', '.NET MAUI', 'BLAZOR', 'MYSQL', 'C#', 'JAVASCRIPT', 'NETWORKING', 'HARDWARE'];
+    const tickerRow = tickerItems.map((item) => `<span>${item}</span><i aria-hidden="true">✦</i>`).join('');
+
     return `<section id="hero">
-        <div class="hero-badge"><span class="pulse"></span>4th year BSIT-MWA · open to internships and freelance</div>
-        <h1 class="hero-title">
-            <span class="line"><span class="word" style="animation-delay:0.05s">I turn unclear</span></span>
-            <span class="line"><span class="word gradient-text" style="animation-delay:0.17s">requirements</span></span>
-            <span class="line"><span class="word" style="animation-delay:0.29s">into working software.</span></span>
-        </h1>
-        <p class="hero-desc">Fourth-year BSIT-MWA student. I've built disaster-reporting systems in PHP, campus apps in .NET MAUI, and I read error messages all the way to the end. Looking for an internship where I can be useful fast.</p>
-        <div class="hero-actions"><a href="#projects" class="btn-primary">View selected work <span aria-hidden="true">→</span></a><a href="./resume.html" class="btn-secondary" target="_blank" rel="noreferrer">View resume <span aria-hidden="true">↗</span></a><a href="#contact" class="hero-text-link">Get in touch</a></div>
-        <div class="hero-proof" aria-label="Portfolio highlights"><div><strong>5 projects shipped</strong><span>Civic tech · MAUI · web systems</span></div><div><strong>Debug-first mindset</strong><span>Blazor builds, Laravel configs, RAM budgets</span></div><div><strong>Hardware &amp; networking</strong><span>Systems from rack to browser</span></div><div><strong>Graduating 2026</strong><span>Open to internships and freelance</span></div></div>
-        <div class="hero-terminal" aria-hidden="true"><div class="term-chrome"><span></span><span></span><span></span><em>jhiro@portfolio: ~/build.log</em></div><div class="term-body"><p class="term-line">$ whoami</p><p class="term-line term-ok">✓ fourth-year BSIT-MWA · debug-first</p><p class="term-line">$ npm run build</p><p class="term-line term-ok">✓ compiled successfully in 412ms</p><p class="term-line">$ git commit -m "ship it"</p><p class="term-line term-ok">✓ 5 projects deployed · 0 skipped error logs</p><p class="term-line term-warm">> tip: read the error message all the way to the end<span class="term-caret"></span></p></div><div class="term-foot"><span>status: open to work</span><span>uptime: 4 yrs</span><span>loc: lipa, ph</span></div></div>
+        <div class="hero-stage">
+            <div class="hero-ruler hero-ruler-left" aria-hidden="true">
+                <span class="ruler-label">WEB SYSTEMS</span>
+                <div class="ruler-ticks"><span>18</span><span>06</span><span>02</span><span class="active">00</span><span>-06</span><span>-18</span></div>
+            </div>
+
+            <div class="hero-center">
+                <div class="hero-wordmark-wrap">
+                    <div class="hero-wordmark" aria-hidden="true">JHIRO</div>
+                    <span class="hero-stamp">CLASS OF '26</span>
+                </div>
+
+                <div class="hero-hud-meta">
+                    <span>BSIT-MWA · 4TH YEAR</span>
+                    <span>LIPA, PH</span>
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="line"><span class="word" style="animation-delay:0.05s">I turn unclear</span></span>
+                    <span class="line"><span class="word" style="animation-delay:0.17s">requirements</span></span>
+                    <span class="line"><span class="word" style="animation-delay:0.29s">into working software.</span></span>
+                </h1>
+
+                <p class="hero-desc">Fourth-year BSIT-MWA student. I've built disaster-reporting systems in PHP, campus apps in .NET MAUI, and I read error messages all the way to the end. Looking for an internship where I can be useful fast.</p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">View selected work <span aria-hidden="true">→</span></a>
+                    <a href="./resume.html" class="btn-secondary" target="_blank" rel="noreferrer">View resume <span aria-hidden="true">↗</span></a>
+                    <a href="#contact" class="hero-text-link">Get in touch</a>
+                </div>
+
+                <a href="#about" class="hero-scroll-oval" aria-label="Scroll to about section">
+                    <svg viewBox="0 0 140 60" aria-hidden="true"><ellipse cx="70" cy="30" rx="64" ry="24" transform="rotate(-4 70 30)" /></svg>
+                    <span>SCROLL</span>
+                </a>
+            </div>
+
+            <div class="hero-ruler hero-ruler-right" aria-hidden="true">
+                <span class="ruler-label">MAUI &amp; NET</span>
+                <div class="ruler-ticks"><span>18</span><span>06</span><span>02</span><span class="active">00</span><span>-06</span><span>-18</span></div>
+            </div>
+        </div>
+
+        <div class="hero-hud-bar" aria-hidden="true">
+            <span>STATUS: OPEN TO INTERNSHIPS</span>
+            <span>REC <i class="rec-dot"></i></span>
+        </div>
+
+        <div class="hero-marquee" aria-hidden="true">
+            <div class="hero-marquee-track">${tickerRow}${tickerRow}</div>
+        </div>
+
+        <div class="hero-proof" aria-label="Portfolio highlights">
+            <div><strong>5 projects shipped</strong><span>Civic tech · MAUI · web systems</span></div>
+            <div><strong>Debug-first mindset</strong><span>Blazor builds, Laravel configs, RAM budgets</span></div>
+            <div><strong>Hardware &amp; networking</strong><span>Systems from rack to browser</span></div>
+            <div><strong>Graduating 2026</strong><span>Open to internships and freelance</span></div>
+        </div>
     </section>`;
 }
 
 export function renderAbout() {
     return `<section id="about">
-        <div class="reveal"><div class="section-label">About me</div><h2 class="section-title">I like problems<br><span class="gradient-text">with edges.</span></h2></div>
+        <div class="reveal"><h2 class="section-title">I like problems<br>with edges.</h2></div>
         <div class="about-grid">
             <div class="about-image-wrapper reveal"><div class="about-image"><img class="about-image-photo" src="./asset/img/jhiro-portrait.webp" alt="Portrait of Jhiro Ramir M. Tool" onerror="this.onerror=null;this.src='./asset/img/jhiro-portrait-fb.webp'"><div class="photo-tint" aria-hidden="true"></div></div><div class="about-image-decoration"></div><div class="about-float-card years"><div class="number">4th</div><div class="label">Year BSIT-MWA</div></div></div>
             <div class="about-content reveal reveal-delay-2">
@@ -69,7 +120,7 @@ export function renderAbout() {
 
 export function renderSkills() {
     return `<section id="skills">
-        <div class="reveal"><div class="section-label">Expertise</div><h2 class="section-title">The stack,<br><span class="gradient-text">honestly.</span></h2><p class="section-subtitle">Not a wall of logos I touched once. These are tools I can defend in a code review.</p></div>
+        <div class="reveal"><h2 class="section-title">The stack,<br>honestly.</h2><p class="section-subtitle">Not a wall of logos I touched once. These are tools I can defend in a code review.</p></div>
         <div class="skills-marquee-wrapper"><div class="skills-track">${renderSkillChips(skills)}</div><div class="skills-track">${renderSkillChips(secondarySkills)}</div></div>
         <div class="expertise-grid">${expertise.map((item, index) => `<div class="expertise-card reveal${index ? ` reveal-delay-${index}` : ''}"><div class="expertise-icon">${escapeHTML(item.icon)}</div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p><div class="tech-stack">${renderTechTags(item.technologies)}</div></div>`).join('')}</div>
     </section>`;
@@ -77,7 +128,7 @@ export function renderSkills() {
 
 export function renderProjects() {
     return `<section id="projects">
-        <div class="reveal"><div class="section-label">Selected work</div><h2 class="section-title">Things I've built,<br><span class="gradient-text">and why.</span></h2><p class="section-subtitle">Five projects. What each one is for, and what I actually did on it.</p></div>
+        <div class="reveal"><h2 class="section-title">Things I've built,<br>and why.</h2><p class="section-subtitle">Five projects. What each one is for, and what I actually did on it.</p></div>
         <div class="projects-grid">${projects.map((project, index) => `<article class="project-card${index === 0 ? ' large' : ''} reveal${index ? ` reveal-delay-${index === 1 || index === 3 ? 1 : 2}` : ''}"><div class="project-thumbnail"><div class="project-thumbnail-inner" style="background: ${project.background};"><span aria-hidden="true">${escapeHTML(project.icon)}</span></div><div class="project-overlay"><div class="project-category">${escapeHTML(project.category)}</div><div class="project-info"><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.description)}</p><div class="project-ownership">${escapeHTML(project.ownership)}</div>${project.highlights ? `<ul class="project-highlights">${project.highlights.map((h) => `<li>${escapeHTML(h)}</li>`).join('')}</ul>` : ''}<div class="project-tags">${project.tags.map((tag) => `<span class="project-tag">${escapeHTML(tag)}</span>`).join('')}</div>${project.url ? `<a class="project-link" href="${escapeHTML(project.url)}" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a>` : ''}</div></div><div class="project-arrow" aria-hidden="true">↗</div></div></article>`).join('')}</div>
     </section>`;
 }
@@ -85,16 +136,16 @@ export function renderProjects() {
 export function renderResume() {
     return `<section id="resume">
         <div class="resume-layout">
-            <div class="resume-intro reveal"><div class="section-label">Resume</div><h2 class="section-title">The <span class="gradient-text">one-pager.</span></h2><p class="section-subtitle">Print-ready. No fluff — same as the code.</p><div class="resume-actions"><a href="./resume.html" class="btn-primary" target="_blank" rel="noreferrer">View resume <span aria-hidden="true">↗</span></a><a href="./resume.html" class="btn-secondary" download="Jhiro-Ramir-M-Tool-Resume.html">Download resume <span aria-hidden="true">↓</span></a></div><p class="resume-note">No tracking or form submission — the resume is a local file you can print or save as PDF.</p><div class="resume-conversation"><span class="resume-label">Good conversation starters</span><ul>${resume.conversation.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div></div>
+            <div class="resume-intro reveal"><h2 class="section-title">The one-pager.</h2><p class="section-subtitle">Print-ready. No fluff — same as the code.</p><div class="resume-actions"><a href="./resume.html" class="btn-primary" target="_blank" rel="noreferrer">View resume <span aria-hidden="true">↗</span></a><a href="./resume.html" class="btn-secondary" download="Jhiro-Ramir-M-Tool-Resume.html">Download resume <span aria-hidden="true">↓</span></a></div><p class="resume-note">No tracking or form submission — the resume is a local file you can print or save as PDF.</p><div class="resume-conversation"><span class="resume-label">Good conversation starters</span><ul>${resume.conversation.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div></div>
             <article class="resume-card reveal reveal-delay-2"><div class="resume-card-header"><div><div class="resume-kicker">${escapeHTML(resume.title)}</div><h3>${site.name}</h3></div><img class="resume-mark-photo" src="./asset/img/jhiro-portrait.webp" alt="Portrait of Jhiro Ramir M. Tool" onerror="this.onerror=null;this.src='./asset/img/jhiro-portrait-fb.webp'"></div><p class="resume-summary">${escapeHTML(resume.summary)}</p><div class="resume-card-grid"><div><span class="resume-label">Education</span><strong>${escapeHTML(resume.education)}</strong></div><div><span class="resume-label">Availability</span><strong>${escapeHTML(resume.location)}</strong></div></div><div class="resume-columns"><div><span class="resume-label">Focus areas</span><ul class="resume-list">${resume.focus.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div><div><span class="resume-label">Core tools</span><div class="resume-mini-tags">${resume.tools.map((item) => `<span>${escapeHTML(item)}</span>`).join('')}</div></div></div></article>
         </div>
-        <div class="resume-projects reveal"><div class="section-label">Selected work</div><div class="resume-project-list">${resume.projects.map((project) => `<div class="resume-project"><div><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.description)}</p></div><span>${escapeHTML(project.tools)}</span></div>`).join('')}</div></div>
+        <div class="resume-projects reveal"><div class="resume-project-list">${resume.projects.map((project) => `<div class="resume-project"><div><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.description)}</p></div><span>${escapeHTML(project.tools)}</span></div>`).join('')}</div></div>
     </section>`;
 }
 
 export function renderApps() {
     return `<section id="apps">
-        <div class="reveal"><div class="section-label">Apps we make</div><h2 class="section-title">Tools I'm<br><span class="gradient-text">building.</span></h2><p class="section-subtitle">Personal apps and side projects — some live, some in progress, all made with care.</p></div>
+        <div class="reveal"><h2 class="section-title">Tools I'm<br>building.</h2><p class="section-subtitle">Personal apps and side projects — some live, some in progress, all made with care.</p></div>
         <div class="apps-grid">${apps.map((app, index) => `
             <article class="app-card reveal${index ? ` reveal-delay-${index}` : ''}">
                 <div class="app-header">
@@ -116,15 +167,14 @@ export function renderApps() {
 
 export function renderValues() {
     return `<section id="testimonials">
-        <div class="reveal"><div class="section-label">How I work</div><h2 class="section-title">Habits I<br><span class="gradient-text">actually keep.</span></h2><p class="section-subtitle">Not slogans. The routines that survived contact with real deadlines.</p></div></div>
+        <div class="reveal"><h2 class="section-title">Habits I<br>actually keep.</h2><p class="section-subtitle">Not slogans. The routines that survived contact with real deadlines.</p></div></div>
         <div class="testimonials-track">${values.map((value, index) => `<div class="testimonial-card reveal${index ? ` reveal-delay-${index}` : ''}"><div class="testimonial-quote">“${escapeHTML(value.quote)}”</div><div class="testimonial-author"><div class="testimonial-avatar">${escapeHTML(value.number)}</div><div><div class="testimonial-name">${escapeHTML(value.title)}</div><div class="testimonial-role">${escapeHTML(value.description)}</div></div></div></div>`).join('')}</div>
     </section>`;
 }
 
 export function renderContact() {
     return `<section id="contact">
-        <div class="reveal"><div class="section-label">Get in touch</div></div>
-        <div class="contact-container"><div class="contact-info reveal"><h2>Tell me what<br><span class="gradient-text">needs building.</span></h2><p>Internship, freelance, or a project that's stuck. Send the messy version of the brief — I'm good at finding the shape of it.</p><div class="contact-links"><a href="mailto:${site.email}" class="contact-link"><div class="icon" aria-hidden="true">@</div><span class="text">${site.email}</span><span class="arrow" aria-hidden="true">→</span></a><div class="contact-link"><div class="icon" aria-hidden="true">ED</div><span class="text">${site.degree}</span></div><a href="${site.github}" class="contact-link" target="_blank" rel="noreferrer"><div class="icon" aria-hidden="true">GH</div><span class="text">${site.githubLabel}</span><span class="arrow" aria-hidden="true">↗</span></a></div></div>
+        <div class="contact-container"><div class="contact-info reveal"><h2>Tell me what<br>needs building.</h2><p>Internship, freelance, or a project that's stuck. Send the messy version of the brief — I'm good at finding the shape of it.</p><div class="contact-links"><a href="mailto:${site.email}" class="contact-link"><div class="icon" aria-hidden="true">@</div><span class="text">${site.email}</span><span class="arrow" aria-hidden="true">→</span></a><div class="contact-link"><div class="icon" aria-hidden="true">ED</div><span class="text">${site.degree}</span></div><a href="${site.github}" class="contact-link" target="_blank" rel="noreferrer"><div class="icon" aria-hidden="true">GH</div><span class="text">${site.githubLabel}</span><span class="arrow" aria-hidden="true">↗</span></a></div></div>
         <form class="contact-form reveal reveal-delay-2"><div class="form-row"><div class="form-group"><input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required></div><div class="form-group"><input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required></div></div><div class="form-group"><input type="text" name="subject" placeholder="Subject" aria-label="Subject"></div><div class="form-group"><textarea name="message" placeholder="Tell me about your project or opportunity..." aria-label="Project details" required></textarea></div><label class="privacy-consent"><input type="checkbox" name="consent" required><span>I understand this will open my email app and won't submit my details to a server.</span></label><button type="submit" class="btn-primary" style="width: fit-content;">Open email draft <span aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status" aria-live="polite">This opens your email app with the message filled in.</p><p class="privacy-note"><span aria-hidden="true">i</span><span><strong>Privacy first.</strong> Nothing is sent to a server or stored by this site.</span></p></form></div>
     </section>`;
 }
