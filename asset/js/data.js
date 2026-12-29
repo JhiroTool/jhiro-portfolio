@@ -4,13 +4,13 @@ export const site = {
     email: 'tooljm@students.nu-lipa.edu.ph',
     github: 'https://github.com/JhiroTool',
     githubLabel: 'github.com/JhiroTool',
-    degree: 'BSIT-MWA · 4th Year'
+    degree: 'BSIT-MWA · Graduating 2026'
 };
 
 export const resume = {
     title: 'Full-Stack Developer',
-    location: 'Open to internships, freelance work, and collaboration',
-    summary: 'Fourth-year BSIT-MWA student. Shipped a full e-commerce build, two open-source Android apps, real-time alerting, and personal tools people actually use. Strongest skill: debugging end-to-end without giving up at the first stack trace.',
+    location: 'Available for full-time roles, contract work, and freelance',
+    summary: 'Full-stack and mobile developer. Shipped two open-source Android apps with public APK releases, a full e-commerce build, and real-time alerting systems. Strongest skill: debugging end-to-end without giving up at the first stack trace.',
     education: 'BSIT-MWA · 4th Year · Expected graduation 2026',
     major: 'Mobile and Web Application development',
     learning: ['Blazor Web Apps — components, state, build debugging', 'MAUI layouts & event handling across platforms'],
